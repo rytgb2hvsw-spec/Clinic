@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عيادتي">
+<title>عيادة الأسنان</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+/* layout: phone-first app, sticky header, bottom tabs, bottom sheet forms */
+:root{--bg:#f1f5f4;--card:#fff;--ink:#102b2a;--mute:#5c7371;--line:#d8e3e1;--pri:#0d6e66;--on:#fff;--soft:#dff0ed;--amber:#9a5b00;--amberbg:#fdf0d5;--red:#b3261e;--redbg:#fde7e5;--hero:#0b4a45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1716;--card:#152322;--ink:#e6f1ef;--mute:#94adaa;--line:#27403d;--pri:#4cc3b5;--on:#062220;--soft:#173a36;--amber:#f2bd5c;--amberbg:#38290c;--red:#ff9a91;--redbg:#3f1b18;--hero:#10403b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1716;--card:#152322;--ink:#e6f1ef;--mute:#94adaa;--line:#27403d;--pri:#4cc3b5;--on:#062220;--soft:#173a36;--amber:#f2bd5c;--amberbg:#38290c;--red:#ff9a91;--redbg:#3f1b18;--hero:#10403b;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Cairo,system-ui,sans-serif;direction:rtl}
+.wrap{max-width:640px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:22px;font-weight:800;margin:0}h2{font-size:16px;margin:20px 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px}
+button.p{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600}
+button.d{color:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;font-size:16px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}label>*{margin-top:3px;color:var(--ink)}
+a{color:var(--pri)}
+.hero{background:var(--hero);color:#f2fffd;border-radius:18px;padding:16px}
+.hero b{display:block;font-size:30px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.stat span{font-size:12px;color:var(--mute);display:block}.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row .g{flex:1;min-width:130px;overflow-wrap:anywhere}.row small{display:block;color:var(--mute)}
+.time{font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums;width:64px}
+.tag{font-size:12px;border-radius:99px;padding:1px 10px;background:var(--soft)}
+.tag.w{background:var(--amberbg);color:var(--amber)}.tag.r{background:var(--redbg);color:var(--red)}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}.bar input{flex:1;width:auto}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute)}
+.note{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{border:0;background:none;padding:6px 0;font-size:13px;color:var(--mute)}
+nav button[aria-current="page"]{background:var(--soft);color:var(--ink);font-weight:800}
+#sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+#sheet>div{background:var(--bg);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.teeth{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:ltr;margin-bottom:8px}
+.teeth button{padding:6px 0;font-size:13px;border-radius:8px}
+.teeth button[data-s]{background:var(--amberbg);color:var(--amber);border-color:var(--amber);font-weight:800}
+.teeth button[data-s="x"]{background:var(--redbg);color:var(--red);border-color:var(--red)}
+[hidden]{display:none!important}
+body{margin:0}
+header{gap:8px;flex-wrap:wrap}
+#toast{position:fixed;bottom:90px;inset-inline:16px;margin:auto;max-width:400px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;text-align:center;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="title">عيادة الأسنان</h1><span><button id="backup" hidden>نسخة احتياطية</button> <button id="logout" hidden>خروج</button></span></header>
+  <div id="banner"></div>
+  <main id="main"><div class="empty">بنجهز بيانات العيادة…</div></main>
+</div>
+<nav id="nav" hidden></nav>
+<div id="sheet" hidden><div id="sheetBody"></div></div>
+<div id="toast" role="status" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'));return isFinite(n)?n:0};
+const fmt=n=>num(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const egp=n=>fmt(n)+' ج';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const nice=s=>s?new Date(s+'T12:00').toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}):'';
+const t12=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);return((h%12)||12)+':'+pad(m)+(h<12?' ص':' م')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const PROCS=['كشف','متابعة','حشو عادي','حشو عصب','خلع','تنظيف جير','تبييض','طربوش','كوبري','زرعة','تقويم','طقم أسنان','أشعة'];
+const dlist=`<datalist id="procs">${PROCS.map(x=>`<option value="${x}">`).join('')}</datalist>`;
+const TOOTH={d:'تسوس',f:'حشو',r:'حشو عصب',c:'طربوش',i:'زرعة',x:'مخلوع'};
+const LAB={sent:'في المعمل',back:'رجع العيادة',fit:'اتركب'};
+const COLS=['patients','appts','items','moves','money','counts','lab'];
+const data=Object.fromEntries(COLS.map(c=>[c,[]]));
+const Q={appts:['date',1000],money:['date',1000],moves:['at',200],counts:['at',100],lab:['at',500],patients:['at',1000],items:['at',1000]};
+let db=null,view='home',day=today(),search='',range='day',counting=null,loaded=new Set();
+
+/* store */
+async function write(col,id,obj){
+  if(db){await db.collection(col).doc(id).set(obj);return}
+  const a=data[col],i=a.findIndex(x=>x.id===id),r={...obj,id};
+  i<0?a.push(r):a[i]=r;render();
+}
+async function remove(col,id){
+  if(db){await db.collection(col).doc(id).delete();return}
+  data[col]=data[col].filter(x=>x.id!==id);render();
+}
+const save=(col,o)=>{const{id=uid(),...rest}=o;return write(col,id,{at:Date.now(),...rest}).then(()=>id)};
+const get=(col,id)=>data[col].find(x=>x.id===id);
+const pname=id=>get('patients',id)?.name||'مريض محذوف';
+function fail(e){console.error(e);toast(e&&e.code==='quota_exceeded'?'مساحة البيانات اتملت. خد نسخة احتياطية وامسح القديم.':'الحفظ ماتمش. اتأكد من النت وإن ليك صلاحية تعديل، وجرب تاني.')}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3000)}
+
+/* patient balance = sum of (required - paid) */
+async function bump(pid,delta){const p=get('patients',pid);if(p&&delta)await save('patients',{...p,due:num(p.due)+delta})}
+
+/* views */
+const empty=(t,a='')=>`<div class="empty">${t}${a?'<br>'+a:''}</div>`;
+const btn=(act,label,id='',cls='')=>`<button class="${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const STATUS={wait:['مستني',''],here:['وصل','w'],done:['خلص',''],no:['ماجاش','r'],cancel:['اتلغى','r']};
+const low=()=>data.items.filter(i=>num(i.qty)<=num(i.min));
+const soon=()=>{const d=new Date();d.setDate(d.getDate()+60);return data.items.filter(i=>i.expiry&&i.expiry<=iso(d))};
+const apptsOn=d=>data.appts.filter(a=>a.date===d).sort((a,b)=>a.time.localeCompare(b.time));
+const apptRow=a=>{const[s,c]=STATUS[a.status]||STATUS.wait;return `<div class="row"><span class="time">${t12(a.time)}</span><div class="g"><b>${esc(pname(a.pid))}</b><small>${esc(a.reason||'كشف')}</small></div><span class="tag ${c}">${s}</span>${btn('appt','تفاصيل',a.id)}</div>`};
+const moneyRow=m=>{const exp=m.kind==='expense',rest=num(m.amount)-num(m.paid);return `<div class="row"><div class="g"><b>${esc(exp?m.note:pname(m.pid))}</b><small>${esc(nice(m.date))}${exp?' · مصروف':m.note?' · '+esc(m.note):''}</small></div><b>${exp?'−'+egp(m.paid):'+'+egp(m.paid)}</b>${!exp&&rest>0?`<span class="tag r">باقي ${egp(rest)}</span>`:''}${btn('delMoney','مسح',m.id,'d')}</div>`};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const income=a=>sum(a.filter(m=>m.kind!=='expense'),m=>num(m.paid));
+const spent=a=>sum(a.filter(m=>m.kind==='expense'),m=>num(m.paid));
+
+const VIEWS={
+home(){
+  const ap=apptsOn(day=today()).filter(a=>a.status!=='cancel'),m=data.money.filter(x=>x.date===today()),
+  due=sum(data.patients,p=>Math.max(0,num(p.due))),al=[...new Set([...low(),...soon()])];
+  const isNew=!COLS.some(c=>data[c].length);
+  return `<div class="hero">${esc(nice(today()))}<b>${ap.length} ${ap.length===1?'حالة':'حالات'} النهارده</b>${ap.filter(a=>a.status==='done').length} خلصوا · ${ap.filter(a=>a.status==='here').length} في الانتظار</div>
+  <div class="stats"><div class="stat"><span>دخل النهارده</span><b>${fmt(income(m))}</b></div><div class="stat"><span>مصروف النهارده</span><b>${fmt(spent(m))}</b></div><div class="stat"><span>فلوس بره</span><b>${fmt(due)}</b></div></div>
+  <div class="bar" style="margin-top:12px">${btn('newAppt','+ موعد','','p')}${btn('newPatient','+ مريض')}${btn('newPay','+ دفع')}${btn('newExpense','+ مصروف')}${btn('newLab','+ معمل')}</div>
+  ${isNew?empty('العيادة لسه فاضية. ابدأ بإضافة مريض، أو جرب الأول ببيانات وهمية.',btn('demo','حط بيانات تجريبية')):''}
+  <h2>مواعيد النهارده</h2><div class="list">${ap.length?ap.map(apptRow).join(''):empty('مفيش مواعيد النهارده.')}</div>
+  ${data.lab.some(l=>l.status!=='fit')?`<h2>شغل المعمل</h2><div class="list">${data.lab.filter(l=>l.status!=='fit').sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).map(labRow).join('')}</div>`:''}
+  ${al.length?`<h2>محتاج تاخد بالك</h2><div class="list">${al.map(i=>`<div class="row"><div class="g"><b>${esc(i.name)}</b><small>متبقي ${fmt(i.qty)} ${esc(i.unit)}${i.expiry?' · صلاحية '+esc(i.expiry):''}</small></div><span class="tag ${num(i.qty)<=num(i.min)?'r':'w'}">${num(i.qty)<=num(i.min)?'قرب يخلص':'صلاحيته قربت'}</span></div>`).join('')}</div>`:''}`;
+},
+appts(){
+  const ap=apptsOn(day);
+  return `<div class="bar">${btn('prev','→ السابق')}<input type="date" id="day" value="${day}" aria-label="اليوم">${btn('next','التالي ←')}</div>
+  <div class="bar"><b style="flex:1">${esc(nice(day))}</b>${btn('newAppt','+ موعد','','p')}</div>
+  <div class="list">${ap.length?ap.map(apptRow).join(''):empty('اليوم ده فاضي. دوس «+ موعد» واحجز.')}</div>`;
+},
+patients(){
+  return `<div class="bar"><input id="search" placeholder="دور بالاسم أو الموبايل" value="${esc(search)}">${btn('newPatient','+ مريض','','p')}</div><div class="list" id="plist">${plist()}</div>`;
+},
+stock(){
+  if(counting){return `<div class="note">اكتب العدد الموجود فعلاً. الخانة الفاضية مش هتتغير.</div><div class="list">${data.items.map(i=>`<label class="row"><span class="g"><b>${esc(i.name)}</b><small>المسجل: ${fmt(i.qty)} ${esc(i.unit)}</small></span><input inputmode="decimal" style="width:100px" data-count="${esc(i.id)}" value="${esc(counting[i.id]??'')}" placeholder="الفعلي"></label>`).join('')}</div><div class="bar" style="margin-top:12px">${btn('saveCount','اعتمد الجرد','','p')}${btn('cancelCount','إلغاء')}</div>`}
+  return `<div class="bar">${btn('newItem','+ صنف','','p')}${data.items.length?btn('startCount','ابدأ جرد'):''}</div>
+  <div class="list">${data.items.length?data.items.map(i=>`<div class="row"><div class="g"><b>${esc(i.name)}</b><small>${fmt(i.qty)} ${esc(i.unit)} · الحد الأدنى ${fmt(i.min)}</small></div>${num(i.qty)<=num(i.min)?'<span class="tag r">ناقص</span>':''}${btn('in','+ وارد',i.id)}${btn('out','− صرف',i.id)}${btn('item','تعديل',i.id)}</div>`).join(''):empty('مفيش أصناف. ضيف الخامات والمستلزمات اللي عندك.')}</div>
+  <h2>سجل الجرد</h2><div class="list">${data.counts.length?[...data.counts].sort((a,b)=>b.at-a.at).slice(0,10).map(c=>`<div class="row"><div class="g"><b>${esc(nice(c.date))}</b><small>${c.lines.filter(l=>l.diff).map(l=>esc(l.name)+': '+(l.diff>0?'زيادة ':'عجز ')+fmt(Math.abs(l.diff))).join('، ')||'كله مطابق'}</small></div><span class="tag">${c.lines.length} صنف</span></div>`).join(''):empty('لسه ماعملتش جرد.')}</div>
+  <h2>آخر الحركات</h2><div class="list">${data.moves.length?[...data.moves].sort((a,b)=>b.at-a.at).slice(0,10).map(v=>`<div class="row"><div class="g">${esc(v.name)}<small>${esc(nice(v.date))}</small></div><b>${v.qty>0?'+':'−'}${fmt(Math.abs(v.qty))}</b></div>`).join(''):empty('مفيش حركات.')}</div>`;
+},
+money(){
+  const list=data.money.filter(m=>range==='all'||(range==='day'?m.date===today():m.date.startsWith(today().slice(0,7)))).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+  const owe=data.patients.filter(p=>num(p.due)>0).sort((a,b)=>b.due-a.due);
+  return `<div class="bar">${[['day','النهارده'],['month','الشهر ده'],['all','الكل']].map(([k,l])=>btn('range',l,k,range===k?'p':'')).join('')}</div>
+  <div class="stats"><div class="stat"><span>دخل</span><b>${fmt(income(list))}</b></div><div class="stat"><span>مصروف</span><b>${fmt(spent(list))}</b></div><div class="stat"><span>الصافي</span><b dir="ltr">${fmt(income(list)-spent(list))}</b></div></div>
+  <div class="bar" style="margin-top:12px">${btn('newPay','+ دفع','','p')}${btn('newExpense','+ مصروف')}${btn('csv','نزّل Excel (CSV)')}</div>
+  <div class="list">${list.length?list.map(moneyRow).join(''):empty('مفيش حركات في الفترة دي.')}</div>
+  ${owe.length?`<h2>عليهم فلوس</h2><div class="list">${owe.map(p=>`<div class="row"><div class="g"><b>${esc(p.name)}</b><small>${egp(p.due)}</small></div>${btn('collect','حصّل',p.id)}</div>`).join('')}</div>`:''}`;
+}};
+function plist(){
+  const q=search.trim(),l=data.patients.filter(p=>!q||p.name.includes(q)||(p.phone||'').includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  return l.length?l.map(p=>`<div class="row"><div class="g"><b>${esc(p.name)}</b><small dir="ltr" style="text-align:right">${esc(p.phone)}</small></div>${num(p.due)>0?`<span class="tag r">عليه ${egp(p.due)}</span>`:''}${btn('patient','الملف',p.id)}</div>`).join(''):empty(q?'مفيش مريض بالاسم ده.':'لسه مفيش مرضى.');
+}
+const TABS=[['home','الرئيسية'],['appts','المواعيد'],['patients','المرضى'],['stock','المخزن'],['money','الحسابات']];
+function render(){
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" ${view===k?'aria-current="page"':''}>${l}</button>`).join('');
+  $('#title').textContent=view==='home'?'عيادة الأسنان':TABS.find(t=>t[0]===view)[1];
+  const demo=COLS.some(c=>data[c].some(x=>x.demo));
+  $('#banner').innerHTML=(demo?`<div class="note">فيه بيانات تجريبية.${btn('clearDemo','امسحها')}</div>`:'');
+  const f=document.activeElement;
+  if(f&&(f.id==='search')){$('#plist').innerHTML=plist();return}
+  if(f&&f.dataset&&f.dataset.count)return;
+  $('#main').innerHTML=VIEWS[view]();
+}
+
+/* sheets (forms) */
+let onSubmit=null;
+function sheet(title,body,submit,extra=''){
+  onSubmit=submit;
+  $('#sheetBody').innerHTML=`<h2 style="margin-top:0">${title}</h2><form id="form" novalidate>${body}<div class="bar">${submit?'<button class="p" type="submit">حفظ</button>':''}${btn('close','قفل')}${extra}</div></form>`;
+  $('#sheet').hidden=false;
+}
+const close=()=>{$('#sheet').hidden=true};
+const fld=(label,name,val='',type='text',more='')=>`<label>${label}<input id="f_${name}" name="${name}" type="${type}" value="${esc(val)}" ${more}></label>`;
+const dec='inputmode="decimal"';
+const psel=(val)=>`<label>المريض<select id="f_pid" name="pid"><option value="">اختار المريض</option>${[...data.patients].sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(p=>`<option value="${esc(p.id)}" ${p.id===val?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`;
+const need=(c,m)=>{if(!c){toast(m);return false}return true};
+
+function patientForm(p={}){
+  sheet(p.id?'تعديل بيانات':'مريض جديد',fld('الاسم','name',p.name)+fld('الموبايل','phone',p.phone,'tel')+fld('السن','age',p.age,'text',dec)+`<label>حساسية / أمراض مزمنة / ملاحظات<textarea id="f_notes" name="notes" rows="3">${esc(p.notes)}</textarea></label>`,async v=>{
+    if(!need(v.name.trim(),'اكتب اسم المريض'))return false;await save('patients',{due:0,...p,...v,name:v.name.trim()})});
+}
+function teeth(p){
+  const t=p.teeth||{},row=a=>`<div class="teeth">${a.map(n=>`<button type="button" data-act="tooth" data-id="${esc(p.id)}:${n}" ${t[n]?`data-s="${esc(t[n])}"`:''} aria-label="سنة ${n} ${TOOTH[t[n]]||'سليمة'}">${n}</button>`).join('')}</div>`;
+  const q=n=>[1,2,3,4,5,6,7,8].map(i=>n*10+i);
+  const list=Object.entries(t).map(([n,v])=>n+': '+TOOTH[v]).join('، ');
+  return `<small>فوق يمين ثم فوق شمال</small>${row(q(1).reverse())}${row(q(2))}<small>تحت يمين ثم تحت شمال</small>${row(q(4).reverse())}${row(q(3))}<p>${esc(list)||'دوس على أي سنة وسجل حالتها.'}</p>`;
+}
+function toothForm(key){
+  const[id,n]=key.split(':'),p=get('patients',id);
+  sheet('سنة رقم '+n+' · '+esc(p.name),`<label>الحالة<select id="f_s" name="s"><option value="">سليمة</option>${Object.entries(TOOTH).map(([k,l])=>`<option value="${k}" ${(p.teeth||{})[n]===k?'selected':''}>${l}</option>`).join('')}</select></label>`,async v=>{
+    const cur=get('patients',id),t={...cur.teeth};v.s?t[n]=v.s:delete t[n];await save('patients',{...cur,teeth:t});
+    setTimeout(()=>patientFile(id))});
+}
+const labRow=l=>`<div class="row"><div class="g"><b>${esc(l.work)}</b><small>${esc(pname(l.pid))}${l.lab?' · '+esc(l.lab):''}${l.due?' · الاستلام '+esc(l.due):''}</small></div><span class="tag ${l.status==='sent'&&l.due&&l.due<today()?'r':l.status==='back'?'w':''}">${l.status==='sent'&&l.due&&l.due<today()?'متأخر':LAB[l.status]}</span>${btn('lab','تعديل',l.id)}</div>`;
+function labForm(l={},pid=''){
+  sheet(l.id?'شغل المعمل':'شغل معمل جديد',psel(l.pid||pid)+fld('الشغل (طربوش زيركون سنة 16…)','work',l.work)+fld('اسم المعمل','lab',l.lab)+`<div class="two">${fld('ميعاد الاستلام','due',l.due,'date')}<label>الحالة<select id="f_status" name="status">${Object.entries(LAB).map(([k,v])=>`<option value="${k}" ${k===l.status?'selected':''}>${v}</option>`).join('')}</select></label></div>`+(l.id?'':fld('حساب المعمل المدفوع (يتسجل مصروف، اختياري)','cost','',  'text',dec)),async v=>{
+    if(!need(v.pid&&v.work.trim(),'اختار المريض واكتب الشغل'))return false;
+    const{cost,...rest}=v;await save('lab',{...l,...rest});
+    if(num(cost)>0)await save('money',{kind:'expense',note:'معمل: '+v.work,amount:num(cost),paid:num(cost),date:today()})},l.id?btn('delLab','مسح',l.id,'d'):'');
+}
+function patientFile(id){
+  const p=get('patients',id);if(!p)return;
+  const ap=data.appts.filter(a=>a.pid===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)),m=data.money.filter(x=>x.pid===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const wa=(p.phone||'').replace(/\D/g,'').replace(/^0/,'20');
+  sheet(esc(p.name),`<p><span dir="ltr">${esc(p.phone)}</span>${p.age?' · '+esc(p.age)+' سنة':''}${wa?` · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">واتساب</a>`:''}</p>${p.notes?`<div class="note">${esc(p.notes)}</div>`:''}
+  <p><b>${num(p.due)>0?'عليه '+egp(p.due):'خالص، مفيش عليه حاجة'}</b></p>
+  <div class="bar">${btn('newAppt','+ موعد',id)}${btn('newPay','+ دفع',id)}${btn('editPatient','تعديل',id)}</div>
+  <h2>خريطة الأسنان</h2>${teeth(p)}
+  <h2>شغل المعمل</h2><div class="list">${data.lab.filter(l=>l.pid===id).map(labRow).join('')||empty('مفيش شغل معمل.')}</div><div class="bar" style="margin-top:8px">${btn('newLab','+ شغل معمل',id)}</div>
+  <h2>الزيارات</h2><div class="list">${ap.length?ap.map(a=>`<div class="row"><div class="g">${esc(nice(a.date))} ${t12(a.time)}<small>${esc(a.reason)}${a.visit?' · '+esc(a.visit):''}</small></div><span class="tag">${STATUS[a.status][0]}</span></div>`).join(''):empty('مفيش زيارات.')}</div>
+  <h2>المدفوعات</h2><div class="list">${m.length?m.map(x=>`<div class="row"><div class="g">${esc(x.note||'دفعة')}<small>${esc(nice(x.date))}</small></div>دفع ${egp(x.paid)} من ${egp(x.amount)}</div>`).join(''):empty('مفيش مدفوعات.')}</div>`,null,btn('delPatient','مسح المريض',id,'d'));
+}
+function apptForm(a={},pid=''){
+  if(!data.patients.length){toast('ضيف المريض الأول');return patientForm()}
+  const st=a.status||'wait';
+  sheet(a.id?'تفاصيل الموعد':'موعد جديد',psel(a.pid||pid)+`<div class="two">${fld('اليوم','date',a.date||day,'date')}${fld('الساعة','time',a.time||'17:00','time')}</div>`+fld('الإجراء','reason',a.reason,'text','list="procs"')+dlist+`<label>الحالة<select id="f_status" name="status">${Object.entries(STATUS).map(([k,[l]])=>`<option value="${k}" ${k===st?'selected':''}>${l}</option>`).join('')}</select></label><label>ملاحظات الكشف / العلاج<textarea id="f_visit" name="visit" rows="3">${esc(a.visit)}</textarea></label>`,async v=>{
+    if(!need(v.pid&&v.date&&v.time,'اختار المريض واليوم والساعة'))return false;
+    const clash=data.appts.find(x=>x.id!==a.id&&x.date===v.date&&x.time===v.time&&x.status!=='cancel'&&v.status!=='cancel');
+    if(!need(!clash,clash?'الميعاد ده محجوز لـ '+pname(clash.pid):''))return false;
+    await save('appts',{...a,...v});day=v.date},
+    a.id?btn('payFor','سجل دفع',a.pid)+btn('delAppt','مسح',a.id,'d'):'');
+}
+function payForm(pid='',collect=false){
+  if(!data.patients.length){toast('ضيف المريض الأول');return patientForm()}
+  sheet(collect?'تحصيل من الحساب':'تسجيل دفع',psel(pid)+fld('الإجراء / البيان','note',collect?'تحصيل':'كشف','text','list="procs"')+dlist+`<div class="two">${fld('المطلوب (ج)','amount',collect?0:'','text',dec)}${fld('المدفوع (ج)','paid',collect?get('patients',pid)?.due:'','text',dec)}</div>`+fld('التاريخ','date',today(),'date'),async v=>{
+    const amount=num(v.amount),paid=num(v.paid);
+    if(!need(v.pid&&v.date&&(amount>0||paid>0)&&amount>=0&&paid>=0,'اختار المريض واكتب مبلغ صحيح'))return false;
+    await save('money',{kind:'pay',pid:v.pid,note:v.note,amount,paid,date:v.date});await bump(v.pid,amount-paid)});
+}
+function expenseForm(){
+  sheet('مصروف جديد',fld('اتصرف على إيه؟','note')+fld('المبلغ (ج)','paid','','text',dec)+fld('التاريخ','date',today(),'date'),async v=>{
+    if(!need(v.note.trim()&&num(v.paid)>0&&v.date,'اكتب البيان والمبلغ'))return false;
+    await save('money',{kind:'expense',note:v.note.trim(),amount:num(v.paid),paid:num(v.paid),date:v.date})});
+}
+function itemForm(i={}){
+  sheet(i.id?'تعديل صنف':'صنف جديد',fld('اسم الصنف','name',i.name)+fld('الوحدة (علبة، قطعة…)','unit',i.unit||'علبة')+`<div class="two">${fld('الكمية الحالية','qty',i.qty??'','text',dec)}${fld('نبهني لما توصل لـ','min',i.min??'','text',dec)}</div>`+fld('تاريخ الصلاحية (اختياري)','expiry',i.expiry,'date'),async v=>{
+    if(!need(v.name.trim(),'اكتب اسم الصنف'))return false;await save('items',{...i,...v,name:v.name.trim(),qty:num(v.qty),min:num(v.min)})},i.id?btn('delItem','مسح',i.id,'d'):'');
+}
+function moveForm(id,sign){
+  const i=get('items',id);if(!i)return;
+  sheet((sign>0?'وارد: ':'صرف: ')+esc(i.name),fld('الكمية ('+esc(i.unit)+')','qty','','text',dec)+(sign>0?fld('التكلفة بالجنيه (تتسجل في المصروفات، اختياري)','cost','','text',dec):''),async v=>{
+    const q=num(v.qty),cur=get('items',id);
+    if(!need(q>0,'اكتب كمية أكبر من صفر')||!need(sign>0||q<=num(cur.qty),'الكمية أكبر من اللي في المخزن'))return false;
+    await save('items',{...cur,qty:num(cur.qty)+sign*q});
+    await save('moves',{name:cur.name,qty:sign*q,date:today()});
+    if(num(v.cost)>0)await save('money',{kind:'expense',note:'شراء '+cur.name,amount:num(v.cost),paid:num(v.cost),date:today()})});
+}
+function confirmSheet(msg,go){sheet('متأكد؟',`<p>${esc(msg)}</p>`,null,btn('yes','أيوه، امسح','','d'));onSubmit=null;pending=go}
+let pending=null;
+
+/* export */
+async function download(name,text){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+
+async function demo(){
+  const d=today(),x={demo:true};
+  await save('patients',{...x,id:'demo-p1',name:'مريض تجريبي ١',phone:'01000000000',age:'34',due:200,notes:'حساسية من البنسلين (مثال)',teeth:{16:'r',26:'d',48:'x'}});
+  await save('patients',{...x,id:'demo-p2',name:'مريض تجريبي ٢',phone:'01100000000',age:'27',due:0,notes:''});
+  await save('appts',{...x,id:'demo-a1',pid:'demo-p1',date:d,time:'17:00',reason:'حشو عصب',status:'here'});
+  await save('appts',{...x,id:'demo-a2',pid:'demo-p2',date:d,time:'17:30',reason:'متابعة',status:'wait'});
+  await save('items',{...x,id:'demo-i1',name:'بنج موضعي (كاربول)',unit:'علبة',qty:2,min:3});
+  await save('items',{...x,id:'demo-i2',name:'كومبوزيت A2',unit:'سرنجة',qty:10,min:4});
+  await save('lab',{...x,id:'demo-l1',pid:'demo-p1',work:'طربوش زيركون سنة 16',lab:'معمل تجريبي',due:d,status:'sent'});
+  await save('money',{...x,id:'demo-m1',kind:'pay',pid:'demo-p1',note:'حشو عصب',amount:500,paid:300,date:d});
+}
+
+const ACT={
+  close,demo,
+  clearDemo:async()=>{for(const c of COLS)for(const r of data[c].filter(r=>r.demo))await remove(c,r.id)},
+  newAppt:id=>{if(view!=='appts')day=today();apptForm({},id)},appt:id=>apptForm(get('appts',id)),
+  newPatient:()=>patientForm(),patient:patientFile,editPatient:id=>patientForm(get('patients',id)),
+  newPay:id=>payForm(id),payFor:id=>payForm(id),collect:id=>payForm(id,true),newExpense:expenseForm,
+  newItem:()=>itemForm(),tooth:toothForm,newLab:id=>{if(!data.patients.length){toast('ضيف المريض الأول');return patientForm()}labForm({},id)},lab:id=>labForm(get('lab',id)),delLab:id=>confirmSheet('شغل المعمل هيتمسح.',()=>remove('lab',id)),item:id=>itemForm(get('items',id)),in:id=>moveForm(id,1),out:id=>moveForm(id,-1),
+  prev:()=>shift(-1),next:()=>shift(1),range:k=>{range=k;render()},
+  startCount:()=>{counting={};render()},cancelCount:()=>{counting=null;render()},
+  saveCount:async()=>{
+    const lines=data.items.filter(i=>String(counting[i.id]??'').trim()!=='').map(i=>({id:i.id,name:i.name,was:num(i.qty),now:num(counting[i.id]),diff:num(counting[i.id])-num(i.qty)}));
+    if(!need(lines.length,'اكتب عدد صنف واحد على الأقل'))return;
+    for(const l of lines)if(l.diff)await save('items',{...get('items',l.id),qty:l.now});
+    await save('counts',{date:today(),lines});counting=null;render();toast('الجرد اتحفظ')},
+  delMoney:id=>{const m=get('money',id);confirmSheet('الحركة دي هتتمسح من الحسابات.',async()=>{await remove('money',id);if(m.kind!=='expense')await bump(m.pid,num(m.paid)-num(m.amount))})},
+  delAppt:id=>confirmSheet('الموعد هيتمسح.',()=>remove('appts',id)),
+  delItem:id=>confirmSheet('الصنف هيتمسح من المخزن.',()=>remove('items',id)),
+  delPatient:id=>confirmSheet('ملف المريض ومواعيده هتتمسح. حسابه القديم هيفضل في الحسابات.',async()=>{for(const a of data.appts.filter(a=>a.pid===id))await remove('appts',a.id);for(const l of data.lab.filter(l=>l.pid===id))await remove('lab',l.id);await remove('patients',id)}),
+  yes:async()=>{const g=pending;pending=null;close();if(g)await g()},
+  csv:()=>download('clinic-money.csv','\ufeff'+[['التاريخ','النوع','المريض','البيان','المطلوب','المدفوع'],...data.money.map(m=>[m.date,m.kind==='expense'?'مصروف':'دخل',m.pid?pname(m.pid):'',m.note,num(m.amount),num(m.paid)])].map(r=>r.map(cell).join(',')).join('\n'))
+};
+function shift(n){const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=iso(d);render()}
+
+let busy=false;
+async function run(f){if(busy)return;busy=true;try{await f()}catch(e){fail(e)}finally{busy=false}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){view=t.dataset.tab;counting=null;render();scrollTo(0,0);return}
+  const a=e.target.closest('[data-act]');if(a){e.preventDefault();run(()=>ACT[a.dataset.act](a.dataset.id));return}
+  if(e.target.id==='sheet')close();
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='form'||!onSubmit)return;const v=Object.fromEntries(new FormData(e.target));run(async()=>{if(await onSubmit(v)!==false){close();render();toast('اتحفظ')}})});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='search'){search=t.value;$('#plist').innerHTML=plist()}if(t.dataset.count&&counting)counting[t.dataset.count]=t.value});
+document.addEventListener('change',e=>{if(e.target.id==='day'&&e.target.value){day=e.target.value;render()}});
+$('#backup').addEventListener('click',()=>download('clinic-backup-'+today()+'.json',JSON.stringify(data,null,1)));
+
+firebase.initializeApp({apiKey:"AIzaSyDeMlGrUmqCn2rgtu5rqWveTrXsxcJh9dA",authDomain:"my-clinic-9a248.firebaseapp.com",projectId:"my-clinic-9a248",storageBucket:"my-clinic-9a248.firebasestorage.app",messagingSenderId:"485690055910",appId:"1:485690055910:web:93104059ce04353b7e6f27"});
+const auth=firebase.auth();
+let subs=[];
+function chrome(on){$('#nav').hidden=!on;$('#backup').hidden=!on;$('#logout').hidden=!on}
+function loginView(){
+  $('#banner').innerHTML='';
+  $('#main').innerHTML=`<form id="login"><label>الإيميل<input id="email" type="email" autocomplete="username" dir="ltr"></label><label>الباسورد<input id="pass" type="password" autocomplete="current-password" dir="ltr"></label><button class="p" type="submit">دخول</button></form>`;
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='login')return;
+  auth.signInWithEmailAndPassword($('#email').value.trim(),$('#pass').value).catch(()=>toast('الإيميل أو الباسورد غلط، أو النت مقطوع.'));
+});
+$('#logout').addEventListener('click',()=>auth.signOut());
+auth.onAuthStateChanged(user=>{
+  subs.forEach(u=>u());subs=[];loaded.clear();COLS.forEach(c=>data[c]=[]);close();counting=null;
+  if(!user){db=null;chrome(false);loginView();return}
+  db=firebase.firestore();
+  $('#main').innerHTML=empty('بنجيب بيانات العيادة…');
+  for(const c of COLS)subs.push(db.collection(c).orderBy(Q[c][0],'desc').limit(Q[c][1]).onSnapshot(s=>{
+    data[c]=s.docs.map(d=>({...d.data(),id:d.id}));loaded.add(c);
+    if(loaded.size===COLS.length){chrome(true);render()}
+  },()=>{$('#main').innerHTML=empty('مش قادر أوصل للبيانات. اتأكد إن قواعد Firestore اتعملها Publish وحدّث الصفحة.')}));
+});
+</script>
+
+</body>
+</html>

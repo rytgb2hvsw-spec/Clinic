@@ -1,0 +1,1 @@
+{"name": "عيادتي", "short_name": "عيادتي", "start_url": "./", "display": "standalone", "background_color": "#0b4a45", "theme_color": "#0b4a45", "lang": "ar", "dir": "rtl", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
